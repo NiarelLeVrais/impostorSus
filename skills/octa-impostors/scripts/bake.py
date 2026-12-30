@@ -226,6 +226,7 @@ def main():
     p.add_argument("--size", type=int, default=64, help="pixels per view")
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
     start = time.time()
+    args.out = os.path.abspath(args.out)    # Blender does not resolve relative paths from the current folder
     if args.list:
         folder = os.path.dirname(os.path.abspath(args.list))
         items = json.load(open(args.list, encoding="utf-8"))

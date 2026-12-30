@@ -4,15 +4,16 @@ Un skill pour Claude Code qui remplace les objets 3D lointains par des cartes de
 
 ![Vrais modèles et cartes](comparaison.png)
 
-Mesure sur une GTX 1650 SUPER, en 1080p, avec 14 982 déchets à l'écran, dont 95 % en cartes (au-delà de 20 m) :
+Mesure dans un build Unity 6.3 (URP, Forward+, occlusion ambiante), sur une GTX 1650 SUPER en 1080p, avec 14 969 déchets d'environ 300 triangles, en cartes au-delà de 20 m :
 
-| | Triangles | Temps GPU |
+| | Triangles | Temps GPU par image |
 | --- | --- | --- |
-| Vrais modèles | 4,47 millions | 3,47 ms |
-| Cartes, trois vues mélangées | 0,25 million | 1,91 ms |
-| Cartes, une seule vue | 0,25 million | 0,96 ms |
+| Scène vide | | 0,98 ms |
+| Vrais modèles | 4,45 millions | 4,19 ms |
+| Cartes, trois vues mélangées | 0,26 million | 4,17 ms |
+| Cartes, une seule vue | 0,26 million | 3,33 ms |
 
-Mesuré avec le shader du dépôt dans un petit programme Direct3D 11, une passe, éclairage simple. Le gain dans un vrai jeu dépend de la scène.
+Avec des modèles aussi légers, seule l'option **une seule vue** fait gagner du temps. Le gain grandit avec le nombre de triangles des modèles. À mesurer dans chaque jeu.
 
 ## Installer
 
@@ -33,11 +34,11 @@ Demander à Claude, par exemple : « Fais des imposteurs pour les arbres de Asse
 
 ## État
 
-Version 0.1.0.
+Version 0.1.1.
 
 - Cuisson essayée avec Blender 4.4, sur des fichiers FBX, glTF et OBJ.
-- Shader compilé avec les fichiers d'URP 17.3 (Unity 6.3) et exécuté hors de Unity.
-- **Pas encore essayé dans l'éditeur Unity** : menus, niveaux de détail, ombres.
+- Essayé dans Unity 6.3 avec URP 17.3 : construction des cartes, niveaux de détail et build Windows. Orientation vérifiée avec des fichiers FBX, glTF (glTFast) et OBJ.
+- Pas encore essayé : ombres portées par les cartes, autres versions de Unity, cartes graphiques AMD et mobiles.
 
 Pas prévu pour les personnages animés, le verre ou les objets vus de près.
 

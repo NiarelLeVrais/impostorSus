@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.AssetImporters;
 using UnityEngine;
 
 namespace OctaImpostors
@@ -158,7 +159,7 @@ namespace OctaImpostors
             child.transform.SetParent(target.transform, false);
             // Unity may store the axis conversion and the units of a file on the root of the model: undo them for the card.
             GameObject source = PrefabUtility.GetCorrespondingObjectFromOriginalSource(target);
-            if (source != null && AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(source)) is ModelImporter)
+            if (source != null && AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(source)) is ModelImporter or ScriptedImporter) // glTF: scripted
             {
                 Transform root = source.transform;
                 Quaternion undo = Quaternion.Inverse(root.localRotation);

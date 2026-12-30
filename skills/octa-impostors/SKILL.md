@@ -16,6 +16,7 @@ Good: many copies, small on screen, rigid. One atlas holds many models and gives
 Not good, say so instead of baking:
 - skinned or deforming models, glass, very close objects
 - a handful of copies: a plain LOD mesh is simpler
+- light models: at 300 triangles the gain is small (about a quarter of the GPU time in our test), so measure first
 - a non-uniform scale at run time: bake it with `scale` in the list, then use a uniform scale
 
 ## 2. Bake
@@ -52,7 +53,7 @@ Graphics.RenderMeshInstanced(rp, quadMesh, 0, farMatrices, count); // near ones 
 
 The matrix must be the one of the model in file space, Y up. An FBX exported without "Apply Transform" keeps a rotation on its root in Unity: include it in the mesh matrix, not in the card matrix. `AddLod` handles this.
 
-4. On the material, **One view only** halves the GPU cost. Try it first for small or numerous objects. Turn it off if big objects jump when they rotate.
+4. On the material, turn on **One view only** (from code: `material.SetFloat("_OneView", 1); material.EnableKeyword("_ONE_VIEW");`). Blending three views costs about as much GPU time as a 300-triangle model, so keep it for heavy models that visibly jump when they rotate.
 
 ## 4. Choose the switch distance, then measure
 
