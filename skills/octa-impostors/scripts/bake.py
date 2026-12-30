@@ -44,6 +44,8 @@ def basis(f):
 def import_file(path):
     before = set(bpy.data.objects)
     ext = os.path.splitext(path)[1].lower()
+    if not os.path.isfile(path):
+        sys.exit("ERROR file not found: " + path)
     if ext == ".fbx":
         bpy.ops.import_scene.fbx(filepath=path, use_manual_orientation=True, axis_forward="-Z", axis_up="Y", use_anim=False)
     elif ext in (".glb", ".gltf"):
