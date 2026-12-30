@@ -15,7 +15,7 @@ Good: many copies, small on screen, rigid. One atlas holds many models and gives
 
 Not good, say so instead of baking:
 - skinned or deforming models, glass, very close objects
-- a handful of copies: a plain LOD mesh is simpler
+- a handful of copies: a plain LOD mesh is simpler. In Unity 6.2 or newer, turn on **Generate Mesh LODs** in the model import settings (instanced draws ignore them)
 - light models: at 300 triangles, cards gained almost nothing in a full game scene, and a decimated mesh of about 60 triangles was faster and stayed real 3D. Below about 1,000 triangles, try Blender's Decimate modifier first and measure both
 - a non-uniform scale at run time: bake it with `scale` in the list, then use a uniform scale
 
