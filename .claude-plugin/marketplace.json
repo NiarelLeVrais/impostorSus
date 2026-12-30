@@ -1,0 +1,11 @@
+{
+  "name": "octa-impostors",
+  "owner": { "name": "octa-impostors" },
+  "plugins": [
+    {
+      "name": "octa-impostors",
+      "source": "./",
+      "description": "Turn distant 3D models into 2-triangle cards: atlas baked in Blender, lit URP shader for Unity."
+    }
+  ]
+}
