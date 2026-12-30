@@ -1,6 +1,6 @@
 {
   "name": "octa-impostors",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn distant 3D models into 2-triangle cards: atlas baked in Blender, lit URP shader for Unity.",
   "license": "MIT"
 }

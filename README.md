@@ -15,6 +15,8 @@ Mesure dans un build Unity 6.3 (URP, Forward+, occlusion ambiante), sur une GTX 
 
 Avec des modèles aussi légers, seule l'option **une seule vue** fait gagner du temps. Le gain grandit avec le nombre de triangles des modèles. À mesurer dans chaque jeu.
 
+Dans un vrai jeu complet, avec ces mêmes modèles légers, les cartes n'ont presque rien fait gagner. Des modèles allégés à environ 60 triangles ont été plus rapides, et restent de la vraie 3D. Les cartes sont donc à garder pour des modèles nettement plus lourds.
+
 ## Installer
 
 Dans Claude Code, depuis le dossier reçu :
